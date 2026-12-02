@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIA — Ca sĩ · DJ</title>
+<meta name="description" content="MIA — Ca sĩ, DJ. Chương trình đã tham gia, album và sản phẩm âm nhạc.">
+<meta property="og:title" content="MIA — Ca sĩ · DJ">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&family=Imperial+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#aeb8d7;
+  --red:#6a78a2;
+  --s:calc(100vw / 1920);
+  /* chỉnh cỡ chữ kiểu (Imperial Script) ở đây */
+  --bigM:474;    /* chữ M lớn ở đầu trang */
+  --bigM-x:916;  /* vị trí ngang của chữ M */
+  --bigM-y:322;  /* vị trí dọc của chữ M */
+  --cap:84;      /* chữ hoa đầu tiêu đề: C / A / M */
+      /* 1 "design pixel" on a 1920px wide layout */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:#fff;font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+
+/* design-pixel positioning helper */
+section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:hidden}
+.a{position:absolute;left:calc(var(--s)*var(--x));top:calc(var(--s)*var(--y));
+   width:calc(var(--s)*var(--w,0));height:calc(var(--s)*var(--h,0))}
+.a.auto{width:auto;height:auto}
+.fs{font-size:calc(var(--s)*var(--f))}
+
+/* ---------- shared ---------- */
+.star{display:block;width:calc(var(--s)*122);height:calc(var(--s)*122)}
+.star.sm{width:calc(var(--s)*40);height:calc(var(--s)*40)}
+.script{font-family:'Imperial Script','Snell Roundhand',cursive;font-weight:400}
+.h2{display:flex;align-items:center;gap:calc(var(--s)*34)}
+.h2 .t{font-weight:800;font-size:calc(var(--s)*58);line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
+.h2 .t .script{font-size:calc(var(--s)*var(--cap));line-height:0;display:inline-block;width:calc(var(--s)*var(--cw,110));margin-right:0;text-align:left;position:relative;top:calc(var(--s)*(-6 + var(--dy,0)));-webkit-text-stroke:calc(var(--s)*2.6) #fff;text-transform:none;font-weight:400}
+.h2 .t span.l{display:block;white-space:nowrap}
+.grad-r{background:linear-gradient(90deg,#62719d 0%,rgba(106,120,162,.62) 45%,rgba(174,184,215,0) 100%)}
+
+/* ---------- 1. hero ---------- */
+.hero{--H:1086}
+.hero .photo{--x:-30;--y:4;--w:1100;--h:1118}
+.hero .photo img{width:100%;height:100%;object-fit:contain;object-position:left top}
+.hero .r3{--x:0;--y:262;--w:330;--h:250;background:linear-gradient(90deg,#62719d 0%,#6a78a2 30%,rgba(106,120,162,.45) 65%,rgba(106,120,162,0) 100%)}
+.hero .r1{--x:1596;--y:0;--w:324;--h:335;background:linear-gradient(180deg,#62719d,rgba(106,120,162,.5) 55%,rgba(174,184,215,0))}
+.hero .r2{--x:960;--y:570;--w:757;--h:516;background:linear-gradient(180deg,rgba(174,184,215,0) 0%,rgba(140,152,190,.6) 55%,#6c7ba4 100%)}
+.hero .yt{--x:1597;--y:125;z-index:20;padding:8px;margin:-8px;cursor:pointer;display:block;line-height:0}
+.hero .r1,.hero .r2,.hero .r3,.hero .photo,.hero h1,.hero .tag{pointer-events:none}
+.hero .yt img{width:calc(var(--s)*193);height:auto}
+.hero .M{--x:var(--bigM-x);--y:var(--bigM-y);font-size:calc(var(--s)*var(--bigM));line-height:1;white-space:nowrap}
+.hero .IA{--x:1498;--y:422;font-size:calc(var(--s)*317);line-height:1;font-weight:400;letter-spacing:0;white-space:nowrap;transform:scaleX(.85);transform-origin:0 0}
+.hero .tag{--x:1527;--y:704;display:flex;align-items:center;gap:calc(var(--s)*16);font-weight:700;font-size:calc(var(--s)*34);line-height:1;white-space:nowrap}
+
+/* ---------- 2. programs ---------- */
+.prog{--H:1060}
+.prog .head{--x:166;--y:150}
+.prog .bgr{--x:826;--y:0;--w:780;--h:500;background:linear-gradient(180deg,#62719d,rgba(106,120,162,.5) 55%,rgba(174,184,215,0))}
+.prog .photo{--x:790;--y:0;--w:1030;--h:1060}
+.prog .photo img{width:100%;height:auto}
+.prog ul{list-style:none}
+.prog li{position:absolute;left:calc(var(--s)*var(--x));top:calc(var(--s)*var(--y));font-weight:300;font-size:calc(var(--s)*29);text-transform:uppercase;white-space:nowrap;line-height:1;letter-spacing:.005em}
+
+/* ---------- 3. albums ---------- */
+.alb{--H:1030}
+.alb .head{--x:864;--y:44}
+.alb .cover{--x:91;--y:220;--w:860;--h:344}
+.alb .photo{--x:1007;--y:564;--w:900;--h:466;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.alb .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.alb .it{font-size:calc(var(--s)*58);font-weight:400;line-height:1.02;text-transform:uppercase}
+.alb .it b{display:block;font-weight:800;font-size:calc(var(--s)*26);margin-top:calc(var(--s)*8);letter-spacing:.01em}
+.alb .it.lg{font-size:calc(var(--s)*58)}
+
+/* ---------- 4. songs ---------- */
+.songs{--H:1760}
+.songs .head{--x:566;--y:80}
+.songs .song{position:absolute;left:calc(var(--s)*var(--x));top:calc(var(--s)*var(--y));display:flex;gap:calc(var(--s)*18);align-items:flex-start}
+.songs a.song{z-index:6;cursor:pointer}
+.songs a.song:hover .name{text-decoration:underline;text-underline-offset:calc(var(--s)*8)}
+.songs .dot{flex:none;width:calc(var(--s)*46);height:calc(var(--s)*46);border-radius:50%;margin-top:calc(var(--s)*6);
+  background:radial-gradient(circle at 50% 50%,#b6bfdb 0 30%,#cdd3e7 62%,#e3e7f2 100%)}
+.songs .name{font-size:calc(var(--s)*60);font-weight:300;line-height:1;white-space:nowrap}
+.songs .name small{display:block;font-size:calc(var(--s)*38);margin-top:calc(var(--s)*4)}
+.songs .wide{--x:91;--y:776;--w:1112;--h:401}
+.songs .wide img{width:100%;height:100%;object-fit:cover}
+.songs .b1{--x:1203;--y:894;--w:230;--h:392;background:linear-gradient(90deg,#62719d,#6a78a2)}
+.songs .b2{--x:524;--y:1176;--w:910;--h:110;background:linear-gradient(90deg,rgba(174,184,215,0),#8791b6 50%,#6a78a2)}
+.songs .port{--x:1285;--y:996;--w:402;--h:560;z-index:5}
+.songs .port img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* ---------- mobile ---------- */
+@media (max-width:600px){
+  :root{--s:calc(100vw / 430)}
+  section{height:auto!important;padding:0 0 calc(var(--s)*60)}
+  .a,.prog li,.songs .song{position:static;width:auto;height:auto}
+  /* hero */
+  .hero{position:relative;height:calc(var(--s)*650)!important;min-height:0;padding:0}
+  .hero .photo{position:absolute;left:0;top:0;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent)}
+  .hero .photo img{width:100%;height:auto;object-fit:initial}
+  .hero .r1{position:absolute;left:auto;right:0;top:0;width:calc(var(--s)*140);height:calc(var(--s)*150)}
+  .hero .r2,.hero .r3{display:none}
+  .hero .yt{position:absolute;left:auto;right:calc(var(--s)*16);top:calc(var(--s)*22);z-index:20}
+  .hero .yt img{width:calc(var(--s)*96)}
+  .hero .M{position:absolute;left:calc(var(--s)*30);top:calc(var(--s)*430);font-size:calc(var(--s)*190)}
+  .hero .IA{position:absolute;left:calc(var(--s)*263);top:calc(var(--s)*470);font-size:calc(var(--s)*127)}
+  .hero .tag{position:absolute;left:calc(var(--s)*274);top:calc(var(--s)*583);font-size:calc(var(--s)*14)}
+  .star{width:calc(var(--s)*56);height:calc(var(--s)*56)}
+  .star.sm{width:calc(var(--s)*20);height:calc(var(--s)*20)}
+  .hero .tag .star{width:calc(var(--s)*18);height:calc(var(--s)*18)}
+  .h2{gap:calc(var(--s)*14);padding:0 calc(var(--s)*20)}
+  .h2 .t{font-size:calc(var(--s)*26)}
+  .h2 .t .script{font-size:calc(var(--s)*38);width:calc(var(--s)*var(--cw,110)*.46);margin-right:0;top:calc(var(--s)*(-2 + var(--dy,0)*.46));-webkit-text-stroke:calc(var(--s)*1.2) #fff}
+  /* sections 2-4: cùng bố cục với bản máy tính, thu nhỏ theo toạ độ riêng cho điện thoại */
+  .prog,.alb,.songs{padding:0}
+  .prog{height:calc(var(--s)*520)!important}
+  .alb{height:calc(var(--s)*625)!important}
+  .songs{height:calc(var(--s)*640)!important}
+  .prog .a,.alb .a,.songs .a{position:absolute;left:calc(var(--s)*var(--x));top:calc(var(--s)*var(--y));width:calc(var(--s)*var(--w,0));height:calc(var(--s)*var(--h,0))}
+  .prog .a.auto,.alb .a.auto,.songs .a.auto{width:auto;height:auto}
+  .prog li{position:absolute;left:calc(var(--s)*var(--mx));top:calc(var(--s)*var(--my));font-size:calc(var(--s)*12.5)}
+  .alb .a.it{left:calc(var(--s)*var(--mx));top:calc(var(--s)*var(--my));font-size:calc(var(--s)*22)}
+  .alb .it b{font-size:calc(var(--s)*11);margin-top:calc(var(--s)*4)}
+  .songs .song{position:absolute;left:calc(var(--s)*var(--mx));top:calc(var(--s)*var(--my));gap:calc(var(--s)*8)}
+  .songs .dot{width:calc(var(--s)*22);height:calc(var(--s)*22);margin-top:calc(var(--s)*3)}
+  .songs .name{font-size:calc(var(--s)*22);white-space:nowrap}
+  .songs .name small{font-size:calc(var(--s)*13)}
+  /* programs */
+  .prog .head,.alb .head,.songs .head{--x:0;--y:30}
+  .prog .bgr{--x:236;--y:90;--w:194;--h:230}
+  .prog .photo{--x:175;--y:90;--w:270;--h:400;-webkit-mask-image:none;mask-image:none}
+  .prog .photo img{width:100%;height:auto}
+  /* albums */
+  .alb .cover{--x:0;--y:130;--w:215;--h:110}
+  .alb .photo{--x:110;--y:372;--w:320;--h:232}
+  /* songs */
+  .songs .wide{--x:16;--y:306;--w:250;--h:90}
+  .songs .b1{--x:262;--y:322;--w:62;--h:120}
+  .songs .b2{--x:100;--y:394;--w:224;--h:48}
+  .songs .port{--x:275;--y:345;--w:120;--h:190}
+}
+
+/* V2: Music genre in hero, performance banner */
+.hero{--H:1080}.hero .photo{--x:0;--y:50;--w:980;--h:1030}.hero .M{--x:940;--y:180;font-size:calc(var(--s)*420)}.hero .IA{--x:1470;--y:305;font-size:calc(var(--s)*285)}.hero .tag{--x:1510;--y:600;font-size:calc(var(--s)*32)}.hero .r2{--x:960;--y:570;--w:810;--h:510}.hero .r3{--y:270;--h:340}
+.hero-genres{position:absolute;left:51.5%;top:62%;width:40%;z-index:5}.hero-genres .sub{font-size:calc(var(--s)*34);margin-bottom:calc(var(--s)*25)}.hero-genres .genre-list{grid-template-columns:1.1fr 1fr .85fr;gap:calc(var(--s)*20) calc(var(--s)*12);font-size:calc(var(--s)*28);font-weight:400}.hero-genres .genre-list span{display:flex;align-items:center;gap:.4em;white-space:nowrap}.hero-genres .genre-list span:before,.video-label:before{content:'';flex:none;width:.9em;height:.9em;border-radius:50%;background:radial-gradient(circle,#b6bfdb 0 30%,#cdd3e7 62%,#e3e7f2 100%)}
+#genre{padding:0;margin-top:calc(var(--s)*45)}.stage-banner{display:grid;grid-template-columns:53.7% 46.3%;align-items:center;background:linear-gradient(90deg,#62719d,transparent 60%)}.stage-banner img{width:100%;display:block}.stage-banner .heading{margin:0;padding:0 6%;gap:calc(var(--s)*25)}.stage-banner .heading .t{font-size:calc(var(--s)*55);line-height:1.05}.stage-banner .heading .script{font-size:1.45em}.stage-banner .heading .second{display:block;margin-left:calc(var(--s)*55)}#video{padding-left:5.5%;padding-right:5.5%}#video .video-row{grid-template-columns:52% 1fr;gap:10%}#video .video-row.reverse{grid-template-columns:1fr 52%}
+@media(max-width:600px){.hero{height:calc(var(--s)*825)!important}.hero .M{font-size:calc(var(--s)*190)}.hero .IA{font-size:calc(var(--s)*127)}.hero .tag{font-size:calc(var(--s)*14)}.hero-genres{left:5%;top:calc(var(--s)*650);width:90%}.hero-genres .sub{font-size:calc(var(--s)*18);margin-bottom:calc(var(--s)*15)}.hero-genres .genre-list{font-size:calc(var(--s)*12);gap:calc(var(--s)*12) calc(var(--s)*5)}.stage-banner .heading{padding:0 4%;gap:6px}.stage-banner .star{width:calc(var(--s)*32);height:calc(var(--s)*32);flex:none}.stage-banner .heading .t{font-size:calc(var(--s)*13)}.stage-banner .heading .second{margin-left:0}#video .video-row,#video .video-row.reverse{grid-template-columns:1fr;gap:12px}}
+</style>
+<style>
+:root{--unit:calc(100vw / 1920)}
+.hero{--H:930}.hero .photo{--x:90;--y:45;--w:900;--h:920}.hero .M{--x:950;--y:310}.hero .IA{--x:1450;--y:410}.hero .tag{--x:1450;--y:690}.hero .r2{--y:480;--h:450}
+.content{height:auto!important;padding:calc(var(--unit)*60) calc(var(--unit)*166);overflow:visible}.heading{display:flex;align-items:center;gap:calc(var(--unit)*34);margin-bottom:calc(var(--unit)*75)}.heading .t{font-size:calc(var(--unit)*54);font-weight:800;line-height:1}.heading .script{font-size:1.45em;line-height:0}.center{justify-content:center}.program-top{display:flex;align-items:center;justify-content:space-between;gap:24px}.program-top p{font-size:calc(var(--unit)*27);font-weight:700}.program-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--unit)*86) calc(var(--unit)*35);text-align:center}.program-grid img{width:76%;aspect-ratio:1;object-fit:contain;margin:auto auto calc(var(--unit)*32)}.program-grid h3{font-size:calc(var(--unit)*25);font-weight:700}.sub{font-size:calc(var(--unit)*36);font-weight:700;margin:0 0 calc(var(--unit)*32)}.sub:before{content:'⟶';font-weight:300;margin-right:.6em}.albums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.albums div{font-size:calc(var(--unit)*58);line-height:1.08}.albums b{display:block;font-size:calc(var(--unit)*26);margin-top:8px}.collage{position:relative;height:calc(var(--unit)*570);margin:calc(var(--unit)*90) 0 0}.collage .wide-new{position:absolute;left:-6%;top:0;width:73%;z-index:2}.collage .portrait-new{position:absolute;right:0;top:35%;width:26%;z-index:3}.collage:before{content:'';position:absolute;left:25%;top:20%;width:60%;height:65%;background:linear-gradient(90deg,transparent,#6a78a2)}.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--unit)*50);padding-left:calc(var(--unit)*65)}.track{display:flex;align-items:flex-start;gap:calc(var(--unit)*20);font-size:calc(var(--unit)*55);font-weight:300;line-height:1.05}.track small{display:block;font-size:.62em}.track:before,.video-label:before{content:'';flex:none;width:.75em;height:.75em;margin-top:.1em;border-radius:50%;background:radial-gradient(circle,#b6bfdb,#49566e)}.genre-panel{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,#62719d,transparent);align-items:center}.genre-panel img{width:100%}.genre-text{padding:10%}.genre-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:calc(var(--unit)*32)}.video-row{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;margin:calc(var(--unit)*65) 0}.video-row.reverse .player{order:2}.video-label{display:flex;gap:.5em;font-size:calc(var(--unit)*44);font-weight:300}.player{position:relative;aspect-ratio:16/9;background:#28334e;overflow:hidden}.player button{border:0;padding:0;width:100%;height:100%;cursor:pointer;background:#28334e;color:white;position:relative}.player img{width:100%;height:100%;object-fit:cover}.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0009;border:1px solid white;border-radius:50%;width:64px;height:64px;display:grid;place-items:center;font-size:25px}.player iframe{width:100%;height:100%;border:0}.dj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--unit)*32)}.dj-grid .player{aspect-ratio:9/16}.contact-new{position:relative;min-height:calc(var(--unit)*920);overflow:hidden;padding-top:calc(var(--unit)*150)}.contact-new .contact-photo{position:absolute;right:3%;top:0;width:52%;pointer-events:none}.contact-new:before{content:'';position:absolute;right:5%;bottom:0;width:42%;height:32%;background:linear-gradient(90deg,transparent,#6a78a2)}.contact-info{position:relative;z-index:2;width:50%}.contact-line{display:flex;align-items:center;gap:calc(var(--unit)*30);margin:calc(var(--unit)*110) 0;font-size:calc(var(--unit)*26)}.contact-line strong{min-width:28%}.socials{display:flex;flex-wrap:wrap;align-items:center;gap:20px}.socials img{height:calc(var(--unit)*40);width:auto}.socials a{display:block}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(max-width:600px){:root{--unit:calc(100vw / 430)}.hero{height:calc(var(--s)*650)!important}.hero .photo{left:0;top:0;width:100%;height:auto}.hero .M{left:calc(var(--s)*30);top:calc(var(--s)*430)}.hero .IA{left:calc(var(--s)*263);top:calc(var(--s)*470)}.hero .tag{left:calc(var(--s)*274);top:calc(var(--s)*583)}.content{padding:30px 20px}.heading{gap:12px;margin-bottom:28px}.heading .t{font-size:24px}.program-top{display:block}.program-top p{font-size:12px;margin:10px 0}.program-grid{grid-template-columns:repeat(2,1fr);gap:24px 12px}.program-grid h3{font-size:12px}.program-grid img{width:90%;margin-bottom:8px}.sub{font-size:19px;margin-bottom:20px}.albums{grid-template-columns:1fr 1fr;gap:24px}.albums div{font-size:24px}.albums b{font-size:12px}.collage{height:180px;margin:30px 0 0}.track-grid{padding:0;gap:20px;grid-template-columns:1fr 1fr}.track{font-size:17px;gap:7px}.genre-panel{grid-template-columns:1fr}.genre-list{font-size:16px}.video-row{grid-template-columns:1fr;gap:12px;margin:25px 0}.video-row.reverse .player{order:0}.video-label{font-size:20px}.dj-grid{grid-template-columns:repeat(2,1fr);gap:12px}.play{width:44px;height:44px;font-size:18px}.contact-new{min-height:0;padding-bottom:0}.contact-info{width:100%}.contact-line{font-size:14px;gap:12px;margin:28px 0}.socials{gap:12px}.socials img{height:24px}.contact-new .contact-photo{position:relative;right:auto;top:auto;width:100%;margin-top:10px}.contact-new:before{display:none}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="burst" viewBox="-50 -50 100 100">
+      <g fill="#fff">
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(30)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(60)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(90)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(120)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(150)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(180)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(210)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(240)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(270)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(300)"/>
+        <rect x="-8.5" y="-49" width="17" height="52" rx="8.5" transform="rotate(330)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<section class="hero" id="top">
+  <div class="a r2"></div>
+  <div class="a r1"></div>
+  <div class="a r3"></div>
+  <div class="a photo"><img src="img/hero.webp" alt="MIA"></div>
+
+  <!-- ĐỔI LINK YOUTUBE Ở ĐÂY -->
+  
+
+  <h1 style="position:static"><span class="a auto M script" aria-hidden="true">M</span><span class="a auto IA" aria-hidden="true">IA</span><span style="position:absolute;left:-9999px">MIA</span></h1>
+  <div class="a auto tag">CA SĨ <svg class="star sm"><use href="#burst"/></svg> DJ</div>
+<div class="hero-genres"><h2 class="sub">MUSIC GENRE:</h2><div class="genre-list"><span>Mainstage EDM</span><span>Open Format</span><span>VNH</span><span>Festival EDM</span><span>House</span><span>Psy trance</span><span>Comercial EDM</span><span>EDM</span><span>...</span></div></div>
+</section>
+
+<section class="content" id="chuong-trinh"><div class="program-top"><div class="heading"><svg class="star"><use href="#burst"/></svg><h2 class="t"><span class="script">C</span>HƯƠNG TRÌNH<br>ĐÃ THAM GIA:</h2></div><p>• SAO LÀ SAO</p><p>• GƯƠNG MẶT THÂN QUEN 2019</p></div><div class="program-grid"><article><img src="img/program-1.png" alt="Gương mặt thân quen 2014" loading="lazy"><h3>GƯƠNG MẶT THÂN QUEN 2014</h3></article><article><img src="img/program-2.png" alt="Dám chinh phục ước mơ" loading="lazy"><h3>DÁM CHINH PHỤC ƯỚC MƠ</h3></article><article><img src="img/program-3.png" alt="Người nghệ sĩ đa tài 2016" loading="lazy"><h3>NGƯỜI NGHỆ SĨ ĐA TÀI 2016</h3></article><article><img src="img/program-4.png" alt="The Remix 2017" loading="lazy"><h3>THE REMIX 2017</h3></article><article><img src="img/program-5.png" alt="Ca sĩ ẩn danh" loading="lazy"><h3>CA SĨ ẨN DANH</h3></article><article><a href='https://www.youtube.com/watch?v=BkVE2WDMg-Y' target=_blank rel=noopener><img src="img/program-6.png" alt="Rap Việt 2020" loading="lazy"></a><h3>RAP VIỆT 2020</h3></article><article><img src="img/program-7.png" alt="Biệt đội tài năng" loading="lazy"><h3>BIỆT ĐỘI TÀI NĂNG</h3></article></div></section><section class="content" id="album"><div class="center heading"><div class="heading"><svg class="star"><use href="#burst"/></svg><h2 class="t"><span class="script">A</span>LBUM &amp;<br>SẢN PHẨM ÂM NHẠC:</h2></div></div><h3 class="sub">ALBUM:</h3><div class="albums"><div>R.E.D<b>ALBUM</b></div><div>THẤY LẠI<br>KÝ ỨC<b>ALBUM</b></div><div>MƯA<b>MINI ALBUM</b></div><div>SCREAMING<br>ON<b>ALBUM</b></div></div><div class="collage"><img class="wide-new" src="img/wide.webp" alt="MiA"><img class="portrait-new" src="img/portrait.webp" alt="MiA"></div></section><section class="content" id="ca-khuc"><h3 class="sub">MỘT SỐ CA KHÚC ĐÃ PHÁT HÀNH:</h3><div class="track-grid"><a class="track" href="https://www.youtube.com/watch?v=vWyxTFyXSLs" target="_blank" rel="noopener"><span>Tan Vỡ<small>(Imma Heartbreaker)</small></span></a><div class="track"><span>Sợ</span></div><div class="track"><span>Một Lần Thôi<small>– kết hợp Daniel Mastro</small></span></div><div class="track"><span>Yêu Anh</span></div><div class="track"><span>Đừng Hỏi Vì Sao</span></div><a class="track" href="https://www.youtube.com/watch?v=BHKgpp_z1nM" target="_blank" rel="noopener"><span>Sài Gòn Night</span></a></div></section><section class="content" id="genre"><div class="stage-banner"><div class="heading"><svg class="star"><use href="#burst"/></svg><h2 class="t"><span class="script">M</span>ỘT SỐ<span class="second">SÂN KHẤU BIỂU DIỄN</span></h2></div><img src="img/genre.webp" alt="MiA"></div></section><section class="content" id="video"><h3 class="sub">VIDEO TRÌNH DIỄN</h3><div class="video-row "><div class="player"><button type="button" data-id="1T58jvTA42jFCz-G45B8gC0nF9cDb59Tw" aria-label="Phát Đường Kiệu Hồng"><img src="img/show-1.webp" alt="" loading="lazy"><span class="play">▶</span></button></div><div class="video-label">Đường Kiệu Hồng</div></div><div class="video-row reverse"><div class="player"><button type="button" data-id="1r77cqccygNjmru1NkS8ybpUs7NBLIa9A" aria-label="Phát LATIN MIX BAILAMOS"><img src="img/show-2.webp" alt="" loading="lazy"><span class="play">▶</span></button></div><div class="video-label">LATIN MIX BAILAMOS</div></div><div class="video-row "><div class="player"><button type="button" data-id="13U96GuUdSlFgMY4ExXaZwenjqs0eKPtP" aria-label="Phát Không Bằng"><img src="img/show-3.webp" alt="" loading="lazy"><span class="play">▶</span></button></div><div class="video-label">Không Bằng</div></div><div class="dj-grid"><div class="player"><button type="button" data-id="11xMW_hUEGV1XbxgtXagQZHWfkLidrz_a" aria-label="Phát DJ MiA 1"><img src="img/dj-1.webp" alt="" loading="lazy"><span class="play">▶</span></button></div><div class="player"><button type="button" data-id="1rb8gxDJFngJm3XLKcKL03PeyopZy_9oH" aria-label="Phát DJ MiA 2"><img src="img/dj-2.webp" alt="" loading="lazy"><span class="play">▶</span></button></div><div class="player"><button type="button" data-id="1RDbpjmO6vrbKNOKaCtSixXq8LppR1xk8" aria-label="Phát DJ MiA 3"><img src="img/dj-3.webp" alt="" loading="lazy"><span class="play">▶</span></button></div></div></section><section class="content contact-new" id="lien-he"><div class="contact-info"><div class="heading"><svg class="star"><use href="#burst"/></svg><h2 class="t"><span class="script">T</span>HÔNG TIN<br>LIÊN HỆ</h2></div><div class="contact-line"><strong>Mạng xã hội</strong><span>⟶</span><div class="socials"><a href="https://www.youtube.com/@miaofficial3690" target="_blank" rel="noopener noreferrer"><img src="img/youtube.webp" alt="youtube"></a><a href="https://www.facebook.com/share/1JLatJv3Ub/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><img src="img/facebook.webp" alt="facebook"></a><a href="https://www.tiktok.com/@miadang0?_r=1&_t=ZS-9Bt7zYczHJh" target="_blank" rel="noopener noreferrer"><img src="img/tiktok.webp" alt="tiktok"></a></div></div><div class="contact-line"><strong>Liên hệ</strong><span>⟶</span><a href="tel:0819790999">☎ 0819790999</a></div></div><img class="contact-photo" src="img/contact.webp" alt="MiA"></section><script>
+/* Khoá tỉ lệ: 1 "design px" = chiều rộng thật của trang / 1920 (hoặc /430 trên điện thoại) */
+(function(){
+  var d=document.documentElement;
+  function fit(){var w=d.clientWidth;d.style.setProperty('--s',(w<=600?w/430:w/1920)+'px');}
+  fit();addEventListener('resize',fit);addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+<script>document.querySelectorAll('.player button').forEach(button=>button.addEventListener('click',()=>{const frame=document.createElement('iframe');frame.src='https://drive.google.com/file/d/'+button.dataset.id+'/preview';frame.title=button.getAttribute('aria-label');frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;button.replaceWith(frame);frame.focus();}));</script></body></html>

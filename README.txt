@@ -1,0 +1,1 @@
+Triển khai Vercel: giải nén, đưa index.html và thư mục img vào thư mục gốc repository. Import project, Framework Preset Other, không cần build command. Video Google Drive chỉ tải khi bấm; có thể cần bấm Play lần nữa trong trình phát Drive. Bật quyền Anyone with the link / Viewer cho cả 6 video. Ảnh thumbnail video được cắt từ screenshot, không phải video gốc.
